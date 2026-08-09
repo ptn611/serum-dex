@@ -7,17 +7,14 @@ pub use solana_program;
 use solana_program::account_info::next_account_info;
 use solana_program::program_option::COption;
 use solana_program::program_pack::Pack;
-use solana_program::{
-    account_info::AccountInfo, msg, program_error::ProgramError,
-    pubkey::Pubkey,
-};
+use solana_program::{account_info::AccountInfo, msg, program_error::ProgramError, pubkey::Pubkey};
 use solana_program_error::ProgramResult;
 use spl_token::state::Account as TokenAccount;
 
 pub use serum_pool_schema as schema;
 use serum_pool_schema::{
-    AssetInfo, InitializePoolRequest, PoolAction, PoolRequest, PoolRequestInner, PoolRequestTag,
-    PoolState, FEE_RATE_DENOMINATOR, MIN_FEE_RATE,
+    AssetInfo, FEE_RATE_DENOMINATOR, InitializePoolRequest, MIN_FEE_RATE, PoolAction, PoolRequest,
+    PoolRequestInner, PoolRequestTag, PoolState,
 };
 
 pub use crate::context::PoolContext;

@@ -1,5 +1,5 @@
-use num_enum::{IntoPrimitive, TryFromPrimitive};
 use anchor_lang::solana_program::pubkey::Pubkey;
+use num_enum::{IntoPrimitive, TryFromPrimitive};
 use std::convert::TryInto;
 
 #[cfg(test)]

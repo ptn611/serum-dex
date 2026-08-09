@@ -1,5 +1,5 @@
-use num_enum::{FromPrimitive, IntoPrimitive};
 use anchor_lang::solana_program::program_error::ProgramError;
+use num_enum::{FromPrimitive, IntoPrimitive};
 use thiserror::Error;
 
 pub type DexResult<T = ()> = Result<T, DexError>;
@@ -169,9 +169,7 @@ macro_rules! declare_check_assert_macros {
 
         #[allow(unused_macros)]
         macro_rules! check_unreachable {
-            () => {{
-                Err(assertion_error!())
-            }};
+            () => {{ Err(assertion_error!()) }};
         }
     };
 }

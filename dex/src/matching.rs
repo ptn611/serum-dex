@@ -1,16 +1,24 @@
 use std::num::NonZeroU64;
 
+#[cfg(feature = "program")]
+use anchor_lang::solana_program::msg;
 use num_enum::{IntoPrimitive, TryFromPrimitive};
 #[cfg(test)]
 use proptest_derive::Arbitrary;
 use serde::{Deserialize, Serialize};
-#[cfg(feature = "program")]
-use anchor_lang::solana_program::msg;
 
 use crate::error::{DexErrorCode, DexResult, SourceFileId};
-use crate::{critbit::{LeafNode, Slab}, state::{Event, EventQueue, EventView, MarketState, OpenOrders}};
+use crate::{
+    critbit::{LeafNode, Slab},
+    state::{Event, EventQueue, EventView, MarketState, OpenOrders},
+};
 #[cfg(feature = "program")]
-use crate::{critbit::{NodeHandle, SlabView, SlabTreeError}, fees::{self, FeeTier}, instruction::SelfTradeBehavior, state::RequestView};
+use crate::{
+    critbit::{NodeHandle, SlabTreeError, SlabView},
+    fees::{self, FeeTier},
+    instruction::SelfTradeBehavior,
+    state::RequestView,
+};
 
 #[cfg(not(feature = "program"))]
 #[allow(unused_macros)]
@@ -401,7 +409,7 @@ impl<'ob> OrderBookState<'ob> {
                         cancelled_take_qty = 0;
                     }
                     SelfTradeBehavior::AbortTransaction => {
-                        return Err(DexErrorCode::WouldSelfTrade.into())
+                        return Err(DexErrorCode::WouldSelfTrade.into());
                     }
                 };
 
@@ -699,7 +707,7 @@ impl<'ob> OrderBookState<'ob> {
                         cancelled_provide_qty = trade_qty;
                     }
                     SelfTradeBehavior::AbortTransaction => {
-                        return Err(DexErrorCode::WouldSelfTrade.into())
+                        return Err(DexErrorCode::WouldSelfTrade.into());
                     }
                 };
 

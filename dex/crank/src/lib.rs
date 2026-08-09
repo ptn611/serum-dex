@@ -28,8 +28,8 @@ use solana_sdk::pubkey::Pubkey;
 use solana_sdk::signature::Signature;
 use solana_sdk::signature::{Keypair, Signer};
 use solana_sdk::transaction::Transaction;
-use spl_token_interface::instruction as token_instruction;
 use spl_token::solana_program::program_pack::Pack;
+use spl_token_interface::instruction as token_instruction;
 use warp::Filter;
 
 use serum_common::client::Cluster;

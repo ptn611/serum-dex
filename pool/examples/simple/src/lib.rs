@@ -1,4 +1,4 @@
-use serum_pool::{declare_pool_entrypoint, Pool};
+use serum_pool::{Pool, declare_pool_entrypoint};
 
 enum SimplePool {}
 

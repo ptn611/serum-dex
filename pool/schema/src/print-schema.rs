@@ -1,5 +1,5 @@
-use borsh::schema::BorshSchema;
 use borsh::BorshSerialize;
+use borsh::schema::BorshSchema;
 
 use serum_pool_schema::PoolRequest;
 use serum_pool_schema::PoolState;

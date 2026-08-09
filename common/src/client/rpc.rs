@@ -10,8 +10,8 @@ use solana_sdk::signature::{Keypair, Signature};
 use solana_sdk::signer::Signer;
 use solana_sdk::transaction::Transaction;
 use solana_system_interface::instruction as system_instruction;
-use spl_token_interface::instruction::{self as token_instruction};
 use spl_token::solana_program::program_pack::Pack as TokenPack;
+use spl_token_interface::instruction::{self as token_instruction};
 
 pub fn create_account_rent_exempt(
     client: &RpcClient,

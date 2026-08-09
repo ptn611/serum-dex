@@ -1,13 +1,13 @@
 #![cfg_attr(not(feature = "program"), allow(unused))]
 use crate::error::DexError;
 use crate::matching::{OrderType, Side};
-use bytemuck::cast;
-use serde::{Deserialize, Serialize};
+use anchor_lang::solana_program::rent;
 use anchor_lang::solana_program::{
     instruction::{AccountMeta, Instruction},
     pubkey::Pubkey,
 };
-use anchor_lang::solana_program::rent;
+use bytemuck::cast;
+use serde::{Deserialize, Serialize};
 use std::convert::TryInto;
 
 use arrayref::{array_ref, array_refs};

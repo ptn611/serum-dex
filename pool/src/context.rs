@@ -159,10 +159,12 @@ impl<'a, 'b> PoolContext<'a, 'b> {
                     msg!("Incorrect rent sysvar account");
                     return Err(ProgramError::InvalidArgument);
                 }
-                let rent = solana_program::sysvar::rent::Rent::from_account_info(rent_sysvar_account).map_err(|_| {
-                    msg!("Failed to deserialize rent sysvar");
-                    ProgramError::InvalidArgument
-                })?;
+                let rent =
+                    solana_program::sysvar::rent::Rent::from_account_info(rent_sysvar_account)
+                        .map_err(|_| {
+                            msg!("Failed to deserialize rent sysvar");
+                            ProgramError::InvalidArgument
+                        })?;
                 context.rent = Some(rent);
             }
         }

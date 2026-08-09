@@ -3,12 +3,12 @@ use crate::{
     fees::FeeTier,
 };
 use arrayref::{array_refs, mut_array_refs};
-use bytemuck::{cast, cast_mut, cast_ref, cast_slice, cast_slice_mut, Pod, Zeroable};
+use bytemuck::{Pod, Zeroable, cast, cast_mut, cast_ref, cast_slice, cast_slice_mut};
 
 use num_enum::{IntoPrimitive, TryFromPrimitive};
 use static_assertions::const_assert_eq;
 use std::{
-    convert::{identity, TryFrom},
+    convert::{TryFrom, identity},
     mem::{align_of, size_of},
     num::NonZeroU64,
 };

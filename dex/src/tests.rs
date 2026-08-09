@@ -2,20 +2,20 @@ use std::convert::identity;
 use std::mem::size_of;
 use std::num::NonZeroU64;
 
-use bumpalo::{collections::Vec as BumpVec, vec as bump_vec, Bump};
-use rand::prelude::*;
-use safe_transmute::to_bytes::{transmute_to_bytes, transmute_to_bytes_mut};
 use anchor_lang::solana_program::account_info::AccountInfo;
-use solana_sdk_ids::bpf_loader;
 use anchor_lang::solana_program::program_pack::Pack;
 use anchor_lang::solana_program::pubkey::Pubkey;
+use anchor_lang::solana_program::rent;
 use anchor_lang::solana_program::rent::Rent;
 use anchor_lang::solana_program::system_program;
-use anchor_lang::solana_program::rent;
+use bumpalo::{Bump, collections::Vec as BumpVec, vec as bump_vec};
+use rand::prelude::*;
+use safe_transmute::to_bytes::{transmute_to_bytes, transmute_to_bytes_mut};
+use solana_sdk_ids::bpf_loader;
 use solana_sysvar::SysvarSerialize;
 use spl_token::state::{Account, AccountState, Mint};
 
-use instruction::{initialize_market, MarketInstruction, NewOrderInstructionV3, SelfTradeBehavior};
+use instruction::{MarketInstruction, NewOrderInstructionV3, SelfTradeBehavior, initialize_market};
 use matching::{OrderType, Side};
 use state::gen_vault_signer_key;
 use state::{Market, MarketState, OpenOrders, State, ToAlignedBytes};
@@ -262,7 +262,8 @@ fn test_new_order() {
         new_dex_owned_account(&mut rng, size_of::<OpenOrders>(), dex_program_id, &bump);
     let orders_account_seller =
         new_dex_owned_account(&mut rng, size_of::<OpenOrders>(), dex_program_id, &bump);
-    let _coin_account =        new_token_account(&mut rng, accounts.coin_mint.key, owner.key, 10_000, &bump);
+    let _coin_account =
+        new_token_account(&mut rng, accounts.coin_mint.key, owner.key, 10_000, &bump);
     let pc_account = new_token_account(&mut rng, accounts.pc_mint.key, owner.key, 1_000_000, &bump);
     let spl_token_program = new_spl_token_program(&bump);
 
@@ -416,7 +417,8 @@ fn test_cancel_orders() {
     let owner = new_sol_account(&mut rng, 1_000_000_000, &bump);
     let orders_account =
         new_dex_owned_account(&mut rng, size_of::<OpenOrders>(), dex_program_id, &bump);
-    let _coin_account =        new_token_account(&mut rng, accounts.coin_mint.key, owner.key, 10_000, &bump);
+    let _coin_account =
+        new_token_account(&mut rng, accounts.coin_mint.key, owner.key, 10_000, &bump);
     let pc_account = new_token_account(&mut rng, accounts.pc_mint.key, owner.key, 1_000_000, &bump);
     let spl_token_program = new_spl_token_program(&bump);
 
@@ -510,7 +512,8 @@ fn test_max_ts_order() {
     let owner = new_sol_account(&mut rng, 1_000_000_000, &bump);
     let orders_account =
         new_dex_owned_account(&mut rng, size_of::<OpenOrders>(), dex_program_id, &bump);
-    let _coin_account =        new_token_account(&mut rng, accounts.coin_mint.key, owner.key, 10_000, &bump);
+    let _coin_account =
+        new_token_account(&mut rng, accounts.coin_mint.key, owner.key, 10_000, &bump);
     let pc_account = new_token_account(&mut rng, accounts.pc_mint.key, owner.key, 1_000_000, &bump);
     let spl_token_program = new_spl_token_program(&bump);
 
@@ -597,7 +600,8 @@ fn test_replace_orders() {
     let owner = new_sol_account(&mut rng, 1_000_000_000, &bump);
     let orders_account =
         new_dex_owned_account(&mut rng, size_of::<OpenOrders>(), dex_program_id, &bump);
-    let _coin_account =        new_token_account(&mut rng, accounts.coin_mint.key, owner.key, 10_000, &bump);
+    let _coin_account =
+        new_token_account(&mut rng, accounts.coin_mint.key, owner.key, 10_000, &bump);
     let pc_account = new_token_account(&mut rng, accounts.pc_mint.key, owner.key, 1_000_000, &bump);
     let spl_token_program = new_spl_token_program(&bump);
 

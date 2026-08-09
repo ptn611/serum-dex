@@ -1,26 +1,26 @@
 #![cfg_attr(not(feature = "program"), allow(unused))]
 use num_enum::TryFromPrimitive;
 use std::{
-    cell::RefMut, convert::identity, convert::TryInto, mem::size_of, num::NonZeroU64, ops::Deref,
+    cell::RefMut, convert::TryInto, convert::identity, mem::size_of, num::NonZeroU64, ops::Deref,
     ops::DerefMut,
 };
 
 use arrayref::{array_ref, array_refs, mut_array_refs};
 
 use bytemuck::{
-    bytes_of, bytes_of_mut, cast, cast_slice, cast_slice_mut, from_bytes_mut, try_cast_mut,
-    try_cast_slice_mut, try_from_bytes_mut, Pod, Zeroable,
+    Pod, Zeroable, bytes_of, bytes_of_mut, cast, cast_slice, cast_slice_mut, from_bytes_mut,
+    try_cast_mut, try_cast_slice_mut, try_from_bytes_mut,
 };
 use enumflags2::BitFlags;
 use num_traits::FromPrimitive;
 use safe_transmute::{self, to_bytes::transmute_to_bytes, trivial::TriviallyTransmutable};
 
+#[cfg(not(any(test, feature = "fuzz")))]
+use anchor_lang::solana_program::clock::Clock;
 use anchor_lang::solana_program::{
     account_info::AccountInfo, program_error::ProgramError, program_pack::Pack, pubkey::Pubkey,
     rent::Rent,
 };
-#[cfg(not(any(test, feature = "fuzz")))]
-use anchor_lang::solana_program::clock::Clock;
 #[cfg(not(any(test, feature = "fuzz")))]
 use solana_sysvar::Sysvar;
 #[cfg(any(test, feature = "fuzz"))]
@@ -32,9 +32,9 @@ use crate::{
     error::{DexErrorCode, DexResult, SourceFileId},
     fees::{self, FeeTier},
     instruction::{
-        disable_authority, fee_sweeper, msrm_token, srm_token, CancelOrderInstructionV2,
-        InitializeMarketInstruction, MarketInstruction, NewOrderInstructionV3, SelfTradeBehavior,
-        SendTakeInstruction,
+        CancelOrderInstructionV2, InitializeMarketInstruction, MarketInstruction,
+        NewOrderInstructionV3, SelfTradeBehavior, SendTakeInstruction, disable_authority,
+        fee_sweeper, msrm_token, srm_token,
     },
     matching::{OrderBookState, OrderType, RequestProceeds, Side},
 };
@@ -1614,7 +1614,7 @@ pub(crate) mod account_parser {
         }
     }
 
-        pub struct InitializeMarketArgs<'a, 'b: 'a> {
+    pub struct InitializeMarketArgs<'a, 'b: 'a> {
         pub _program_id: &'a Pubkey,
         pub instruction: &'a InitializeMarketInstruction,
         serum_dex_accounts: &'a [AccountInfo<'b>; 5],
@@ -1736,7 +1736,7 @@ pub(crate) mod account_parser {
         }
     }
 
-        pub struct SendTakeArgs<'a, 'b: 'a> {
+    pub struct SendTakeArgs<'a, 'b: 'a> {
         pub _instruction: &'a SendTakeInstruction,
         pub _signer: SignerAccount<'a, 'b>,
         pub _req_q: RequestQueue<'a>,
@@ -2041,7 +2041,7 @@ pub(crate) mod account_parser {
         }
     }
 
-        pub struct CancelOrderV2Args<'a, 'b: 'a> {
+    pub struct CancelOrderV2Args<'a, 'b: 'a> {
         pub instruction: &'a CancelOrderInstructionV2,
         pub open_orders_address: [u64; 4],
         pub open_orders: &'a mut OpenOrders,
@@ -2102,7 +2102,7 @@ pub(crate) mod account_parser {
         }
     }
 
-        pub struct CancelOrderByClientIdV2Args<'a, 'b: 'a> {
+    pub struct CancelOrderByClientIdV2Args<'a, 'b: 'a> {
         pub client_order_id: NonZeroU64,
         pub open_orders_address: [u64; 4],
         pub open_orders: &'a mut OpenOrders,
@@ -2165,7 +2165,7 @@ pub(crate) mod account_parser {
         }
     }
 
-        pub struct CancelOrdersByClientIdsArgs<'a, 'b: 'a> {
+    pub struct CancelOrdersByClientIdsArgs<'a, 'b: 'a> {
         pub client_order_ids: &'a [NonZeroU64],
         pub open_orders_address: [u64; 4],
         pub open_orders: &'a mut OpenOrders,
@@ -2307,7 +2307,7 @@ pub(crate) mod account_parser {
         }
     }
 
-        pub struct DisableMarketArgs<'a, 'b: 'a> {
+    pub struct DisableMarketArgs<'a, 'b: 'a> {
         pub market: &'a mut MarketState,
         pub _authorization: SigningDisableAuthority<'a, 'b>,
     }
@@ -2330,7 +2330,7 @@ pub(crate) mod account_parser {
         }
     }
 
-        pub struct SweepFeesArgs<'a, 'b: 'a> {
+    pub struct SweepFeesArgs<'a, 'b: 'a> {
         pub market: Market<'a>,
         pub pc_vault: PcVault<'a, 'b>,
         pub fee_receiver: PcWallet<'a, 'b>,
@@ -2374,7 +2374,7 @@ pub(crate) mod account_parser {
         }
     }
 
-        pub struct CloseOpenOrdersArgs<'a, 'b: 'a> {
+    pub struct CloseOpenOrdersArgs<'a, 'b: 'a> {
         pub open_orders: &'a mut OpenOrders,
         pub open_orders_acc: &'a AccountInfo<'b>,
         pub dest_acc: &'a AccountInfo<'b>,
