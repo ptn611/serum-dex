@@ -21,7 +21,7 @@ spl-token = { version = "9", features = ["no-entrypoint"] }
 solana-msg = "3"
 solana-sdk-ids = "3"
 solana-clock = { version = "4", features = ["sysvar"] }
-solana-sysvar = "4"
+solana-sysvar = { version = "4", features = ["bincode"] }
 solana-instructions-sysvar = "4"
 borsh = "0.10.3"
 serde = "1.0.114"
