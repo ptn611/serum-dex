@@ -4,8 +4,8 @@ version = "0.5.1"
 edition = "2024"
 
 [dependencies]
-anchor-lang = "1.2"
-anchor-spl = "1.2"
+anchor-lang = { version = "1.2", default-features = false, features = ["solana-v4"] }
+anchor-spl = { version = "1.2", default-features = false, features = ["associated_token", "mint", "token", "token_2022", "token_2022_extensions", "solana-v4"] }
 serum_dex = { path = "../", features = ["no-entrypoint"] }
 spl-token = { version = "9", features = ["no-entrypoint"] }
 

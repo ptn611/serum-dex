@@ -15,8 +15,8 @@ cpi = ["no-entrypoint"]
 default = []
 
 [dependencies]
-anchor-lang = "1.2"
-anchor-spl = "1.2"
+anchor-lang = { version = "1.2", default-features = false, features = ["solana-v4"] }
+anchor-spl = { version = "1.2", default-features = false, features = ["associated_token", "mint", "token", "token_2022", "token_2022_extensions", "solana-v4"] }
 serum_dex = { path = "../../../../" }
 serum-dex-permissioned = { path = "../../../../permissioned" }
 solana-program = "3.1.1"
