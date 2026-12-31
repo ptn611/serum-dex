@@ -4,8 +4,8 @@ version = "0.5.1"
 edition = "2024"
 
 [dependencies]
-anchor-lang = "1.1"
-anchor-spl = "1.1"
+anchor-lang = "1.2"
+anchor-spl = "1.2"
 serum_dex = { path = "../", features = ["no-entrypoint"] }
 spl-token = { version = "9", features = ["no-entrypoint"] }
 
